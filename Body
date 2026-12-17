@@ -1,0 +1,39 @@
+import 'package:flutter/material.dart';
+
+void main() => runApp(const TinyMiraclesApp());
+
+class TinyMiraclesApp extends StatelessWidget {
+  const TinyMiraclesApp({super.key});
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      title: 'Tiny Miracles',
+      theme: ThemeData(colorSchemeSeed: Colors.teal, useMaterial3: true),
+      home: const HomePage(),
+    );
+  }
+}
+
+class HomePage extends StatelessWidget {
+  const HomePage({super.key});
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Tiny Miracles')),
+      body: ListView(
+        padding: const EdgeInsets.all(20),
+        children: const [
+          Text('Karibu Tiny Miracles', style: TextStyle(fontSize: 26, fontWeight: FontWeight.bold)),
+          SizedBox(height: 8),
+          Text('NICU follow-up for babies in Africa'),
+          SizedBox(height: 24),
+          Card(child: ListTile(leading: Icon(Icons.child_care), title: Text('My Baby'), subtitle: Text('Weight, feeding and growth'))),
+          Card(child: ListTile(leading: Icon(Icons.calendar_month), title: Text('Appointments'), subtitle: Text('Clinic visits and vaccines'))),
+          Card(child: ListTile(leading: Icon(Icons.warning_amber), title: Text('Danger Signs'), subtitle: Text('When to go to hospital fast'))),
+          Card(child: ListTile(leading: Icon(Icons.phone), title: Text('Call Nurse'), subtitle: Text('Get help quickly'))),
+        ],
+      ),
+    );
+  }
+}
